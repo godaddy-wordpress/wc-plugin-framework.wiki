@@ -15,7 +15,7 @@ Add this as the first helper method:
 
 ```php
 /**
- * Main Amazon Simple Pay Instance, ensures only one instance is/can be loaded
+ * Main <Plugin Name> Instance, ensures only one instance is/can be loaded
  *
  * @since <version added>
  * @see <instance global function>()
