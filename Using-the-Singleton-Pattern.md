@@ -40,7 +40,7 @@ Add this immediately after the main class definition:
  * @since <version added>
  * @return <class name>
  */
-function wc_plugin_name() {
+function <instance global function>() {
 	return <class name>::instance();
 }
 ```
@@ -51,7 +51,7 @@ Plugins created after WooCommerce 2.3 do not require a global object for backwar
 
 ```php
 // fire it up!
-wc_plugin_name();
+<plugin instance function>();
 ```
 
 Plugins created prior to WooCommerce 2.3 require a global object for backwards compatibility, which will eventually be removed at a later date:
