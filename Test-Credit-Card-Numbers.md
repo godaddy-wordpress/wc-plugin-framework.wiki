@@ -1,4 +1,4 @@
-Here's a list of test credit card numbers that are not specific to a gateway, but are useful for testing code that expects certain types:
+These are not specific to a gateway, but are useful for testing code that expects certain types. All pass the Luhn check except for the last one.
 
 | Number | Type |
 |--------|---------|
