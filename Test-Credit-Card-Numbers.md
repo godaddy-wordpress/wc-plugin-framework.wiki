@@ -1,7 +1,7 @@
 Here's a list of test credit card numbers that are not specific to a gateway, but are useful for testing code that expects certain types:
 
 | Number | Type |
------------------
+|-----------------|
 | 4222222222222 | Visa |
 | 5555555555554444 | MasterCard |
 | 371449635398431 | Amex |
