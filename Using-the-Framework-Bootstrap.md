@@ -10,7 +10,7 @@ if ( ! class_exists( 'SV_WC_Framework_Bootstrap' ) ) {
   require_once( 'lib/skyverge/woocommerce/class-sv-wc-framework-bootstrap.php' );
 }
 SV_WC_Framework_Bootstrap::instance()->register_plugin( '4.2.0', __( 'WooCommerce My Plugin', 'woocommerce-my-plugin' ), __FILE__, 'init_woocommerce_my_plugin', array( 'minimum_wc_version' => '2.3' ) );
-```
+
 ...
 
 function init_woocommerce_my_plugin() {
