@@ -4,6 +4,7 @@ These are not specific to a gateway, but are useful for testing code that expect
 |--------|---------|
 | 4222222222222 | Visa |
 | 5555555555554444 | MasterCard |
+| 2223000048400011 | MasterCard |
 | 371449635398431 | Amex |
 | 6011111111111117 | Discover |
 | 38520000023237 |Diners Club |
