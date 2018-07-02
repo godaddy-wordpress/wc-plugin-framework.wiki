@@ -3,7 +3,7 @@ When migrating a plugin that implements this framework from v4.9 or earlier to v
 ## Composer
 
 1. Delete the plugin's `/lib/skyverge` directory and commit
-1. Add a new `composer.json` file to the plugin/project root, containing:
+1. Add a new `composer.json` file to the plugin or project root, containing:
 
 ```javascript
 {
@@ -15,10 +15,11 @@ When migrating a plugin that implements this framework from v4.9 or earlier to v
     }
   ],
   "require" : {
-    "skyverge/wc-plugin-framework": "5.1.1" // change to the appropriate plugin version
+    "skyverge/wc-plugin-framework": "5.1.5"
   }
 }
 ```
+1. Change the package version to the desired tagged framework version, or if working off a specific branch, use `dev-` then the branch name, e.g. `"skyverge/wc-plugin-framework": "dev-5.2.0-dev"`
 1. Commit and run `composer install`
 
 ## Loader Class
@@ -33,9 +34,28 @@ Plugins will now require a loader class to handle unsupported PHP versions. The 
 
 ## Namespaces
 
-1. On every PHP plugin file except for the main file, add a use statement directly under the `ABSPATH` check for the framework's namespaces: `use SkyVerge\WooCommerce\PluginFramework\v5_1_1 as Framework;`Be sure to replace the version namespace with the framework version you're implementing.
+1. On every PHP plugin file except for the main file, add a use statement directly under the `ABSPATH` check for the framework's namespaces: `use SkyVerge\WooCommerce\PluginFramework\v5_1_5 as Framework;`Be sure to replace the version namespace with the framework version you're implementing.
 1. Add the `Framework\` namespace alias to every use of a framework class. Often you can simply search & replace: `SV_WC_` > `Framework\SV_WC_`.
 1. Review the changes to ensure you've caught all of the instances, and that the new alias is used correctly in all cases.
+
+## Constructor Args
+
+1. Remove `display_php_notice`
+1. Update the `dependencies` array to match what's expected by [`SV_WC_Plugin::init_dependencies()`](https://github.com/skyverge/wc-plugin-framework/blob/5.2.0-dev/woocommerce/class-sv-wc-plugin.php#L150-L156)
+
+## Includes
+Some plugins will handle their includes and handler loading differently, so you'll have to handle each on a case-by-case basis. Some general notes:
+
+* We've added the `SV_WC_Plugin::init_plugin()` & `SV_WC_Plugin::init_admin()` methods that are fired at `init` and `admin_init` respectively, and can be overridden for easy plugin setup. These are not required, but may be helpful.
+* It's generally best practice to instantiate handlers and other classes that get assigned to plugin vars on `init`, rather than in an `includes()` method from the plugin constructor. `->load_class()` calls can be moved to `SV_WC_Plugin::init_plugin()` if `init` is early enough. Be sure to test each one!
+
+## Lifecycle
+
+As of v5.2.0, the plugin lifecycle methods have been moved to `SkyVerge\WooCommerce\PluginFramework\v5_2_0\Plugin\Lifecycle`. If the plugin has existing upgrade or install routines, they will need to be moved to a class that extends this.
+
+1. Create a class that extends `SkyVerge\WooCommerce\PluginFramework\v5_2_0\Plugin\Lifecycle`
+1. Copy the `upgrade()` && `install()` methods from the main plugin into this new class and adapt them as needed. The FW class has a `get_plugin()` method, so instances of `$this->` referencing the plugin can be changed to `$this->get_plugin()->`
+1. **Important** -- Be sure to fully test the execution of each upgrade and install path after migration
 
 ## Integrations
 
@@ -51,3 +71,15 @@ Plugins will now require a loader class to handle unsupported PHP versions. The 
 1. Search for any hardcoded card type strings, such as `mc` or `diners`, and switch them to using the gateway helper [constants](https://github.com/skyverge/wc-plugin-framework/blob/master/woocommerce/payment-gateway/class-sv-wc-payment-gateway-helper.php#L43-L67). Be sure to test these changes thoroughly as some gateways can return different card type strings.
 
 That's it! The plugin should now be ready to fully test.
+
+### Deprecated Methods
+* `SV_WC_Plugin::do_install()`
+* `SV_WC_Plugin::install_default_settings()` -> `Plugin\Lifecycle::install_default_settings()`
+* `SV_WC_Plugin::get_missing_extension_dependencies()` -> `SV_WC_Plugin_Dependencies::get_missing_php_extensions()`
+* `SV_WC_Plugin::get_missing_function_dependencies()` -> `SV_WC_Plugin_Dependencies::get_missing_php_functions()`
+* `SV_WC_Plugin::get_incompatible_php_settings()` -> `SV_WC_Plugin_Dependencies::get_incompatible_php_settings()`
+* `SV_WC_Plugin::get_dependencies()`
+* `SV_WC_Plugin::get_extension_dependencies()` -> `SV_WC_Plugin_Dependencies::get_php_extensions()`
+* `SV_WC_Plugin::get_function_dependencies()` -> `SV_WC_Plugin_Dependencies::get_php_functions()`
+* `SV_WC_Plugin::get_php_settings_dependencies()` -> `SV_WC_Plugin_Dependencies::get_php_settings()`
+* `SV_WC_Plugin::set_dependencies()`
