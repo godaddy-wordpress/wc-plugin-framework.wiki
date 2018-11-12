@@ -15,7 +15,7 @@ When migrating a plugin that implements this framework from v4.9 or earlier to v
     }
   ],
   "require" : {
-    "skyverge/wc-plugin-framework": "5.1.5"
+    "skyverge/wc-plugin-framework": "5.3.0"
   }
 }
 ```
