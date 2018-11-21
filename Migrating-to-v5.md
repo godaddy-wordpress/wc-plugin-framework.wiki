@@ -41,7 +41,7 @@ Plugins will now require a loader class to handle unsupported PHP versions. The 
 ## Constructor Args
 
 1. Remove `display_php_notice`
-1. Update the `dependencies` array to match what's expected by [`SV_WC_Plugin::init_dependencies()`](https://github.com/skyverge/wc-plugin-framework/blob/5.2.0-dev/woocommerce/class-sv-wc-plugin.php#L150-L156)
+1. Update the `dependencies` array to match what's expected by [`SV_WC_Plugin::init_dependencies()`](https://github.com/skyverge/wc-plugin-framework/blob/release-5.2.1/woocommerce/class-sv-wc-plugin.php#L151-L167)
 
 ## Includes
 Some plugins will handle their includes and handler loading differently, so you'll have to handle each on a case-by-case basis. Some general notes:
