@@ -53,7 +53,7 @@ Some plugins will handle their includes and handler loading differently, so you'
 
 Check if there is plugin code (PHP, static assets like SCSS) referencing directly files or other assets, including framework files, that are expected to be found in the `/vendor` path or `/lib` path. These paths may need to be updated after installing the framework and other libraries via composer. 
 
-Check for paths matching `/lib/skyverge/woocommerce/assets/`.
+Check for paths matching `/lib/skyverge/woocommerce/assets/`
 
 ## Lifecycle
 
