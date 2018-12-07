@@ -53,6 +53,8 @@ Some plugins will handle their includes and handler loading differently, so you'
 
 Check if there is plugin code (PHP, static assets like SCSS) referencing directly files or other assets, including framework files, that are expected to be found in the `/vendor` path or `/lib` path. These paths may need to be updated after installing the framework and other libraries via composer. 
 
+Check for paths matching `/lib/skyverge/woocommerce/assets/`.
+
 ## Lifecycle
 
 As of v5.2.0, the plugin lifecycle methods have been moved to `SkyVerge\WooCommerce\PluginFramework\v5_2_0\Plugin\Lifecycle`. If the plugin has existing upgrade or install routines, they will need to be moved to a class that extends this.
