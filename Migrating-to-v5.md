@@ -69,6 +69,12 @@ As of v5.2.0, the plugin lifecycle methods have been moved to `SkyVerge\WooComme
     * [`get_params()`](https://github.com/skyverge/wc-plugin-framework/blob/master/woocommerce/api/interface-sv-wc-api-request.php#L55-L62)
     * [`get_data()`](https://github.com/skyverge/wc-plugin-framework/blob/master/woocommerce/api/interface-sv-wc-api-request.php#L65-L72)
 
+v5 refines the API classes a bit more to differentiate between API request query params and request body data. So while previously both were treated in the same way, now you need to specifically define what should be sent as query params, and what should be sent in the body of the request. This is done by setting the value of `SV_WC_API_Request::$params` and `SV_WC_API_Request::$data` respectively. Because these weren't previously separated, you may need to update where the data is set based on the HTTP request method.
+
+For any class that extends `Framework\SV_WC_API_JSON_Request` or `Framework\SV_WC_API_XML_Request`, it's good to check the intended request method, like `POST` or `GET`, and make sure that the data variable being set matches that. So if the request is `POST`, but currently the body is being set by the `$params` variable, then that would need to be updated to use `$data` instead, since `$data` is now used for `POST` requests. It may be easiest to try the request in `master` and see how the logged request is formed, then make sure that is the same after migrating to FW v5. Some guidelines:
+* `POST` requests can have both query params and body data
+* `GET` requests can only have query params
+
 ## Gateways
 
 1. Add the [`get_payment_type()`](https://github.com/skyverge/wc-plugin-framework/blob/master/woocommerce/payment-gateway/api/interface-sv-wc-payment-gateway-api-response.php#L87-L94) method to any response class that implements `Framework\SV_WC_Payment_Gateway_API_Response`, returning the appropriate payment type.
