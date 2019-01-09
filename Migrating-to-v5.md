@@ -30,7 +30,7 @@ Plugins will now require a loader class to handle unsupported PHP versions. The 
 1. Cut the entire plugin class from the main plugin file into this new class file, also include the main plugin **function** definition, which usually follows the class. Do not copy the `init_` wrapping function if one exists.
 1. Search for a usage of the legacy `sv_wc_framework_plugins_loaded` bootstrap action, usually within the main plugin class constructor, and instead call its callback directly. e.g. `add_action( 'sv_wc_framework_plugins_loaded', array( $this, 'includes' ) );` becomes just `$this->includes();`.
 1. From the main plugin file, clear any code after the `is_woocommerce_active()` check.
-1. Replace with the contents of the framework [example loader class](https://github.com/skyverge/wc-plugin-framework/blob/master/woocommerce/woocommerce-framework-plugin-loader-sample.php#L40-L357), and clear all of the TODO items for renaming classes and methods where necessary.
+1. Replace with the contents of the framework [example loader class](https://github.com/skyverge/wc-plugin-framework/blob/master/woocommerce-framework-plugin-loader-sample.php#L40-L414), and clear all of the TODO items for renaming classes and methods where necessary.
 
 ## Namespaces
 
