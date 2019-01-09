@@ -61,9 +61,7 @@ As of v5.2.0, the plugin lifecycle methods have been moved to `SkyVerge\WooComme
 
 1. Create a class that extends `SkyVerge\WooCommerce\PluginFramework\v5_2_0\Plugin\Lifecycle`
 1. Copy the `upgrade()` && `install()` methods from the main plugin into this new class and adapt them as needed. The FW class has a `get_plugin()` method, so instances of `$this->` referencing the plugin can be changed to `$this->get_plugin()->`
-
 1. Add the following function to your plugin class, making sure to replace `Your_Plugin_Namespace` with the namespace of your plugin
-
 ```php
 	/**
 	 * Initializes the lifecycle handler.
@@ -75,7 +73,6 @@ As of v5.2.0, the plugin lifecycle methods have been moved to `SkyVerge\WooComme
 		$this->lifecycle_handler = new \SkyVerge\WooCommerce\Your_Plugin_Namespace\Lifecycle( $this );
 	}
 ```
-
 1. **Important** -- Be sure to fully test the execution of each upgrade and install path after migration
 
 ## Integrations
