@@ -73,7 +73,7 @@ As of v5.2.0, the plugin lifecycle methods have been moved to `SkyVerge\WooComme
 		$this->lifecycle_handler = new \SkyVerge\WooCommerce\Your_Plugin_Namespace\Lifecycle( $this );
 	}
 ```
-1. **Important** -- Be sure to fully test the execution of each upgrade and install path after migration
+**Important** -- Be sure to fully test the execution of each upgrade and install path after migration
 
 ## Integrations
 
