@@ -34,7 +34,7 @@ Plugins will now require a loader class to handle unsupported PHP versions. The 
 
 ## Namespaces
 
-1. On every PHP plugin file except for the main file, add a use statement directly under the `ABSPATH` check for the framework's namespaces: `use SkyVerge\WooCommerce\PluginFramework\v5_1_5 as Framework;`Be sure to replace the version namespace with the framework version you're implementing.
+1. On every PHP plugin file except for the main file, add a use statement directly under the `ABSPATH` check for the framework's namespaces: `use SkyVerge\WooCommerce\PluginFramework\v5_3_0 as Framework;`Be sure to replace the version namespace with the framework version you're implementing.
 1. Add the `Framework\` namespace alias to every use of a framework class. Often you can simply search & replace: `SV_WC_` > `Framework\SV_WC_`.
 1. Review the changes to ensure you've caught all of the instances, and that the new alias is used correctly in all cases.
 
