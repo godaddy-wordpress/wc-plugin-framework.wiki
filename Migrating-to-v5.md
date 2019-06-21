@@ -34,8 +34,8 @@ Plugins will now require a loader class to handle unsupported PHP versions. The 
 
 ## Namespaces
 
-1. On every PHP plugin file except for the main file, add a use statement directly under the `ABSPATH` check for the framework's namespaces: `use SkyVerge\WooCommerce\PluginFramework\v5_3_0 as Framework;`Be sure to replace the version namespace with the framework version you're implementing.
-1. Add the `Framework\` namespace alias to every use of a framework class. Often you can simply search & replace: `SV_WC_` > `Framework\SV_WC_`.
+1. On every PHP plugin file except for the main file, add a use statement under the `ABSPATH` check for the framework's namespaces: `use SkyVerge\WooCommerce\PluginFramework\v5_4_0 as Framework;`Be sure to replace the version namespace with the framework version you're implementing.
+1. Add the `Framework\` namespace alias to every use of a framework class. Often you can first search & replace: `SV_WC_` > `Framework\SV_WC_`.
 1. Review the changes to ensure you've caught all of the instances, and that the new alias is used correctly in all cases.
 
 ## Constructor Args
@@ -46,8 +46,8 @@ Plugins will now require a loader class to handle unsupported PHP versions. The 
 ## Includes
 Some plugins will handle their includes and handler loading differently, so you'll have to handle each on a case-by-case basis. Some general notes:
 
-* We've added the `SV_WC_Plugin::init_plugin()` & `SV_WC_Plugin::init_admin()` methods that are fired at `init` and `admin_init` respectively, and can be overridden for easy plugin setup. These are not required, but may be helpful.
-* It's generally best practice to instantiate handlers and other classes that get assigned to plugin vars on `init`, rather than in an `includes()` method from the plugin constructor. `->load_class()` calls can be moved to `SV_WC_Plugin::init_plugin()` if `init` is early enough. Be sure to test each one!
+* We've added the `SV_WC_Plugin::init_plugin()` & `SV_WC_Plugin::init_admin()` methods that are fired at `plugins_loaded` and `admin_init` respectively, and can be overridden for easy plugin setup. These are not required, but may be helpful.
+* It's generally best practice to instantiate handlers and other classes that get assigned to plugin vars on `plugins_loaded`, rather than in an `includes()` method from the plugin constructor. `->load_class()` calls can be moved to `SV_WC_Plugin::init_plugin()` if `plugins_loaded` is early enough. Be sure to test each one!
 
 ## Paths
 
@@ -59,7 +59,7 @@ Check for paths matching `/lib/skyverge/woocommerce/assets/`
 
 As of v5.2.0, the plugin lifecycle methods have been moved to `SkyVerge\WooCommerce\PluginFramework\v5_2_0\Plugin\Lifecycle`. If the plugin has existing upgrade or install routines, they will need to be moved to a class that extends this.
 
-1. Create a class that extends `SkyVerge\WooCommerce\PluginFramework\v5_2_0\Plugin\Lifecycle`
+1. Create a class that extends `SkyVerge\WooCommerce\PluginFramework\v5_4_0\Plugin\Lifecycle`
 1. Copy the `upgrade()` && `install()` methods from the main plugin into this new class and adapt them as needed. The FW class has a `get_plugin()` method, so instances of `$this->` referencing the plugin can be changed to `$this->get_plugin()->`
 1. Add the following function to your plugin class, making sure to replace `Your_Plugin_Namespace` with the namespace of your plugin
 ```php
@@ -69,7 +69,9 @@ As of v5.2.0, the plugin lifecycle methods have been moved to `SkyVerge\WooComme
 	 * @since 1.0.0
 	 */
 	protected function init_lifecycle_handler() {
+
 		require_once( $this->get_plugin_path() . '/includes/Lifecycle.php' );
+
 		$this->lifecycle_handler = new \SkyVerge\WooCommerce\Your_Plugin_Namespace\Lifecycle( $this );
 	}
 ```
