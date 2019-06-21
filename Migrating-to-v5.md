@@ -47,7 +47,7 @@ Plugins will now require a loader class to handle unsupported PHP versions. The 
 Some plugins will handle their includes and handler loading differently, so you'll have to handle each on a case-by-case basis. Some general notes:
 
 * We've added the `SV_WC_Plugin::init_plugin()` & `SV_WC_Plugin::init_admin()` methods that are fired at `plugins_loaded` and `admin_init` respectively, and can be overridden for easy plugin setup. These are not required, but may be helpful.
-* It's generally best practice to instantiate handlers and other classes that get assigned to plugin vars on `plugins_loaded`, rather than in an `includes()` method from the plugin constructor. `->load_class()` calls can be moved to `SV_WC_Plugin::init_plugin()` if `plugins_loaded` is early enough. Be sure to test each one!
+* There's usually no need to change the way various handlers are instantiated aside from removing `sv_wc_framework_plugins_loaded`, but be sure to test each one!
 
 ## Paths
 
