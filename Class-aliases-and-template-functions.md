@@ -8,7 +8,7 @@ Some plugins create a set of template functions or static helper classes for com
 
 #### Define class aliases for framework methods
 
-Additionally, the procedural template functions defined by plugins could also make use of common helpers defined in Framework `SV_WC_Helper` or `SV_WC_Plugin_Compatibility` classes. A way to share these in template files without risking in running into PHP errors when overrides are used and the framework is updated in the plugin, is to define class aliases (PHP 5.3+). For example:
+Additionally, templates and namespace-free contexts could also make use of common helpers defined in Framework `SV_WC_Helper` or `SV_WC_Plugin_Compatibility` classes without referencing their namespace/framework version. A way to do so is to define [class aliases](https://www.php.net/manual/en/function.class-alias.php) (PHP 5.3+). For example:
 
 ```php
 class_alias( SV_WC_Helper::class, 'WC_My_Plugin_Helper' );
