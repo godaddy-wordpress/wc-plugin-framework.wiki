@@ -99,6 +99,9 @@ For any class that extends `Framework\SV_WC_API_JSON_Request` or `Framework\SV_W
 That's it! The plugin should now be ready to fully test.
 
 ### Deprecated Methods
+
+At the time of introducing v5, the following were the methods that were deprecated:
+
 * `SV_WC_Plugin::do_install()`
 * `SV_WC_Plugin::install_default_settings()` -> `Plugin\Lifecycle::install_default_settings()`
 * `SV_WC_Plugin::get_missing_extension_dependencies()` -> `SV_WC_Plugin_Dependencies::get_missing_php_extensions()`
@@ -109,3 +112,7 @@ That's it! The plugin should now be ready to fully test.
 * `SV_WC_Plugin::get_function_dependencies()` -> `SV_WC_Plugin_Dependencies::get_php_functions()`
 * `SV_WC_Plugin::get_php_settings_dependencies()` -> `SV_WC_Plugin_Dependencies::get_php_settings()`
 * `SV_WC_Plugin::set_dependencies()`
+
+However, you should keep track of this list of deprecated methods as well:
+
+* [Deprecated Methods](https://github.com/skyverge/wc-plugin-framework/wiki/Deprecated-methods)
