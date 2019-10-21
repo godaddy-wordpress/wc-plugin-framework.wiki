@@ -15,6 +15,8 @@ class_alias( SV_WC_Helper::class, '\\SkyVerge\\WooCommerce\\<Plugin_Name>\\Helpe
 class_alias( SV_WC_Plugin_Compatibility::class, '\\SkyVerge\\WooCommerce\\<Plugin_Name>\\Compatibility' );
 ```
 
+(Note this example does not include the full namespaced reference to the FW classes, which you need to account for).
+
 This code would create two non-namespaced classes `WC_My_Plugin_Helper` and `WC_My_Plugin_Compatibility` which would be identical in content to the class defined as the first argument of the function. Most modern IDEs are also able to parse this information and reference correctly each class, for static analysis, error detection, or code jump.
 
 The ideal placement for class aliases of this kind could be the plugin main class constructor or the child instance of `SV_WC_Plugin::__construct()` as the helpers have been already loaded at that point. If a class alias is needed for other framework classes that are not immediately available in the constructor context, then they should be placed in a safer location. 
