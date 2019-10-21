@@ -11,8 +11,8 @@ Some plugins create a set of template functions or static helper classes for com
 Additionally, templates and namespace-free contexts could also make use of common helpers defined in Framework `SV_WC_Helper` or `SV_WC_Plugin_Compatibility` classes without referencing their namespace/framework version. A way to do so is to define [class aliases](https://www.php.net/manual/en/function.class-alias.php) (PHP 5.3+). For example:
 
 ```php
-class_alias( SV_WC_Helper::class, 'WC_My_Plugin_Helper' );
-class_alias( SV_WC_Plugin_Compatibility::class, 'WC_My_Plugin_Compatibility' );
+class_alias( SV_WC_Helper::class, '\\SkyVerge\\WooCommerce\\<Plugin_Name>\\Helper' );
+class_alias( SV_WC_Plugin_Compatibility::class, '\\SkyVerge\\WooCommerce\\<Plugin_Name>\\Compatibility' );
 ```
 
 This code would create two non-namespaced classes `WC_My_Plugin_Helper` and `WC_My_Plugin_Compatibility` which would be identical in content to the class defined as the first argument of the function. Most modern IDEs are also able to parse this information and reference correctly each class, for static analysis, error detection, or code jump.
