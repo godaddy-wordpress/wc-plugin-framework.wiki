@@ -51,9 +51,9 @@ The whole `SV_WC_DateTime` class is deprecated and calling the constructor or an
 
 These methods are also applicable to `SV_WC_Order_Compatibility` and `SV_WC_Product_Compatibility`.
 
-- `SV_WC_Data_Compatibility::get_prop()`: use `WC_Data` objects getter methods
+- `SV_WC_Data_Compatibility::get_prop()`: use `WC_Data` objects getter methods keeping the context (pass `edit` if not currently passing any context)
 - `SV_WC_Data_Compatibility::set_props()`: use `WC_Data::set_props()` objects method
-- `SV_WC_Data_Compatibility::get_meta()`: use `WC_Data::get_meta()` objects method
+- `SV_WC_Data_Compatibility::get_meta()`: use `WC_Data::get_meta()` objects method (with view context, if not currently passing any context)
 - `SV_WC_Data_Compatibility::add_meta_data()`: use `WC_Data::add_meta_data()` and remember to save with `WC_Data::save_meta_data()`
 - `SV_WC_Data_Compatibility::update_meta_data(): use `WC_Data::update_meta_data()` and remember to save with `WC_Data::save_meta_data()`
 - `SV_WC_Data_Compatibility::delete_meta_data()`: use `WC_Data::delete_meta_data()` and remember to persist change with `WC_Data::save_meta_data()`
@@ -65,7 +65,7 @@ These methods are also applicable to `SV_WC_Order_Compatibility` and `SV_WC_Prod
 - `SV_WC_Order_Compatibility::get_date_paid()`: use `WC_Order::get_date_paid()`
 - `SV_WC_Order_Compatibility::get_date_completed()`: use `WC_Order::get_date_completed()`
 - `SV_WC_Order_Compatibility::get_date_prop()`: use `WC_Order` date getters
-- `SV_WC_Order_Compatibility::get_prop()`: just deprecated as its parent
+- `SV_WC_Order_Compatibility::get_prop()`: just deprecated as its parent (keep the context - pass `edit` if not currently passing any context)
 - `SV_WC_Order_Compatibility::set_props()`: just deprecated as its parent
 - `SV_WC_Order_Compatibility::add_coupon()`: add a `$coupon = new WC_Order_Item_Coupon()` object to `WC_Order::add_item( $coupon )`
 - `SV_WC_Order_Compatibility::add_fee()`: add a `$fee = new WC_Order_Item_Fee()` object to `WC_Order::add_item( $fee )`
@@ -79,7 +79,7 @@ These methods are also applicable to `SV_WC_Order_Compatibility` and `SV_WC_Prod
 
 #### `SV_WC_Product_Compatibility` methods
 
-- `SV_WC_Product_Compatibility::get_prop()`: just deprecated as its parent
+- `SV_WC_Product_Compatibility::get_prop()`: just deprecated as its parent (keep the context - pass `edit` if not currently passing any context)
 - `SV_WC_Product_Compatibility::set_props()`: just deprecated as its parent
 - `SV_WC_Product_Compatibility::get_parent()`: use `wc_get_product( $product_instance->get_parent_id() )`
 - `SV_WC_Product_Compatibility::wc_update_product_stock()`: use `wc_update_product_stock()`
