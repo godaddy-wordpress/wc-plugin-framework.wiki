@@ -1,5 +1,3 @@
-# Deploying new versions
-
 The following outlines the process for deploying new versions of this framework. After merging the relevant PRs:
 
 1. Bump all versioned namespaces to the new plugin version number, i.e. `v5_5_4`
