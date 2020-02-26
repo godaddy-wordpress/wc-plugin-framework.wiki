@@ -1,6 +1,5 @@
 * [[Home]]
 * __General Usage__
-  * [[Boostrap (deprecated)|Using the Framework Bootstrap]]
   * [[Singleton pattern|Using the Singleton Pattern]]
   * [[API|Using the API Class]]
 * __Payment Gateways__
