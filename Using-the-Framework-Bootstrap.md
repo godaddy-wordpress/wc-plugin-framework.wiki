@@ -1,3 +1,5 @@
+> **Note: the following implementation is deprecated since v5.0.0. Plugins should use a loader and namespaces instead.**
+
 ## [`SV_WC_Framework_Bootstrap`](https://github.com/skyverge/wc-plugin-framework/blob/master/woocommerce/class-sv-wc-framework-bootstrap.php)
 
 ### Usage
