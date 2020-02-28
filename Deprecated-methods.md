@@ -123,8 +123,26 @@ These methods are also applicable to `SV_WC_Order_Compatibility` and `SV_WC_Prod
 
 #### `SV_WC_Payment_Gateway_My_Payment_Methods` methods
 
+Saved payment methods are now rendered in WooCommerce's table of payment methods. Use `woocommerce_payment_methods_list_item`, `woocommerce_account_payment_methods_columns`, and `woocommerce_account_payment_methods_column_{column_id}` hooks to customize the information displayed.
+
 - `SV_WC_Payment_Gateway_My_Payment_Methods::get_payment_method_title()`: use `SV_WC_Payment_Gateway_My_Payment_Methods::get_payment_method_title_html()`
+- `SV_WC_Payment_Gateway_My_Payment_Methods::render()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_table_html()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_table_title_html()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_table_head_html()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_table_headers()`: use `SV_WC_Payment_Gateway_My_Payment_Methods::add_payment_methods_columns()`
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_table_body_html()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_table_body_row_html()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_table_body_row_data()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_payment_method_expiry_html()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_payment_method_actions_html()`: no replacement
+- `SV_WC_Payment_Gateway_My_Payment_Methods::get_payment_method_actions()`: no replacement
 
 #### `SV_WC_API_XML_Request` methods
 
 - `SV_WC_API_XML_Request::get_request_data()`: use `SV_WC_API_XML_Request::get_data()`
+
+#### `SV_WC_Payment_Gateway_Integration_Subscriptions` methods
+
+- `SV_WC_Payment_Gateway_Integration_Subscriptions::add_my_payment_methods_table_body_row_data()`: no replacement
+- `SV_WC_Payment_Gateway_Integration_Subscriptions::disable_my_payment_methods_table_method_delete()`: no replacement, similar behavior is implemented in Subscriptions plugin
