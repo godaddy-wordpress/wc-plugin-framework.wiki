@@ -10,6 +10,7 @@
   * [[Migrating to v5]]
   * [[Deprecated methods]]
   * [[Class aliases|Class aliases and template functions]]
+  * [[JavaScript Handling]]
 * __Testing__
   * [[Credit Card Numbers|Test Credit Card Numbers]]
   * [[Apple Pay]]
