@@ -10,7 +10,7 @@ Any custom handler enqueuing a JavaScript class initialization should:
   * Define a load function, instantiating the JavaScript class returned by `get_js_handler_class_name` with the args returned by `get_js_handler_params`
   * In a try block, check if the class is available and call the load function
   * If the class is not available and in the corresponding catch block:
-    * Add a listener to the corresponding JavaScript event (that can be retrieved by calling `get_js_loaded_event`)
+    * Add a listener to the corresponding JavaScript event, returned by `get_js_loaded_event`
     * Echo `$this->get_js_handler_event_debug_log_request();` to echo the script that makes the AJAX call to log errors initializing JavaScript handlers
 
 See `SV_WC_Payment_Gateway_Payment_Form::render_js` for an example.
