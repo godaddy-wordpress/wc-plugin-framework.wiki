@@ -39,6 +39,16 @@ Moving forward, the following core hooks could be used to customize some of the 
 - Use filter `woocommerce_account_payment_methods_columns` to define additional columns for the table
 - Use action `woocommerce_account_payment_methods_column_{custom_column_id}` to render the content of a coulumn for an individual token
 
+#### JS handling in registered scripts
+
+- Update JavaScript classes that extend:
+    - `SV_WC_Payment_Form_Handler` to extend `SV_WC_Payment_Form_Handler_vX_Y_Z`
+    - `SV_WC_Apple_Pay_Handler` to extend `SV_WC_Apple_Pay_Handler_vX_Y_Z`
+    - `SV_WC_Payment_Methods_Handler` to extend `SV_WC_Payment_Methods_Handler_v5_6_1`
+- Subclasses of `SV_WC_Payment_Gateway_Payment_Form` that overwrite `render_js()` should consider overwriting `get_js_handler_params()` instead or make sure that the sub-class version renders the new snippet.
+- Subclasses of `SV_WC_Payment_Gateway_Payment_Form `, `SV_WC_Payment_Gateway_Payment_Form `, and `SV_WC_Payment_Gateway_Apple_Pay_Frontend` that use a different class name for the JavaScript handler should overwrite `get_js_handler_class_name()` to return the appropriate name.
+- Subclasses of `SV_WC_Payment_Gateway` that overwrite `get_payment_form_instance()` should overwrite `init_payment_form_instance()` instead to avoid creating two instances of the Payment Form class.
+
 ### [v5.6.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.6.0)
 _N/A_
 
