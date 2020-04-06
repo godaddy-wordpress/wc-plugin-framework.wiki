@@ -6,6 +6,11 @@ Any custom handler enqueuing a JavaScript class initialization should:
 * Extend (directly or indirectly) the `Script_Handler` class
 * Define a `$js_handler_base_class_name` protected attribute, containing the JavaScript handler base class name, without the framework version namespace, e.g., `$this->js_handler_base_class_name = 'SV_WC_Payment_Form_Handler';`
 * Deprecate its own `get_js_handler_name()` method, if it has one, and replace calls to it by calls to the parent method
+* Define a `get_id()` and optionally a `get_id_dasherized()` methods to return the ID of your choosing, like a gateway or plugin ID
+* Define the `log_event()` method
+* Define the `is_logging_enabled()` method, if needed
+* If a constructor is defined, be sure to call `parent::__construct()`
+* If an `add_hooks()` method is defined, be sure to call `parent::add_hooks()`
 * In the enqueued JavaScript:
   * Define a load function, instantiating the JavaScript class returned by `get_js_handler_class_name()` with the args returned by `get_js_handler_params()`
   * In a try/catch block, check if the class is available and call the load function
