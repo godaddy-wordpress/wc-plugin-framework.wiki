@@ -41,6 +41,10 @@ Moving forward, the following core hooks could be used to customize some of the 
 
 #### JS handling in registered scripts
 
+A new `SkyVerge\WooCommerce\PluginFramework\vX_Y_Z\Frontend\Script_Handler` abstract class was added. See [[JavaScript Handling]] for usage instructions and a description of the internal changes.
+
+Plugins that extend one of the PHP Handler or JavaScript Handler classes may need to update their implementations as follows:
+
 - Update JavaScript classes that extend:
     - `SV_WC_Payment_Form_Handler` to extend `SV_WC_Payment_Form_Handler_vX_Y_Z`
     - `SV_WC_Apple_Pay_Handler` to extend `SV_WC_Apple_Pay_Handler_vX_Y_Z`
