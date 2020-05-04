@@ -1,6 +1,6 @@
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
 
-### WIP v5.7.0
+### WIP v5.8.0
 
 #### Payment Tokens
 
@@ -38,6 +38,8 @@ Moving forward, the following core hooks could be used to customize some of the 
 - Use filter `woocommerce_payment_methods_list_item` to define custom actions for individual tokens
 - Use filter `woocommerce_account_payment_methods_columns` to define additional columns for the table
 - Use action `woocommerce_account_payment_methods_column_{custom_column_id}` to render the content of a coulumn for an individual token
+
+### [v5.7.0]()
 
 #### JS handling in registered scripts
 
