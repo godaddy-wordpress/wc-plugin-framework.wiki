@@ -12,7 +12,7 @@ Any custom handler enqueuing a JavaScript class initialization should:
 * If a constructor is defined, be sure to call `parent::__construct()`
 * If an `add_hooks()` method is defined, be sure to call `parent::add_hooks()`
 * In the enqueued JavaScript:
-  * Define a load function, instantiating the JavaScript class returned by `get_js_handler_class_name()` with the args returned by `get_js_handler_params()`
+  * Define a load function, instantiating the JavaScript class returned by `get_js_handler_class_name()` with the args returned by `get_js_handler_args()`
   * In a try/catch block, check if the class is available and call the load function
   * If the class is not available and in the corresponding catch block:
     * Add a listener to the corresponding JavaScript event, returned by `get_js_loaded_event()`
