@@ -1,4 +1,4 @@
-A new `SkyVerge\WooCommerce\PluginFramework\vX_Y_Z\Frontend\Script_Handler` abstract class was added in version 5.6.2. The existing payment gateways frontend handler classes (`SV_WC_Payment_Gateway_Payment_Form`, `SV_WC_Payment_Gateway_My_Payment_Methods` and `SV_WC_Payment_Gateway_Apple_Pay_Frontend`) now extend this class.
+A new `SkyVerge\WooCommerce\PluginFramework\vX_Y_Z\Frontend\Script_Handler` abstract class was added in version 5.7.0. The existing payment gateways frontend handler classes (`SV_WC_Payment_Gateway_Payment_Form`, `SV_WC_Payment_Gateway_My_Payment_Methods` and `SV_WC_Payment_Gateway_Apple_Pay_Frontend`) now extend this class.
 
 ## PHP Handler Changes
 
@@ -23,7 +23,7 @@ See `SV_WC_Payment_Gateway_Payment_Form::render_js()` for an example.
 ## JavaScript Handler Changes
 
 Any custom JavaScript handler class should:
-* Be namespaced with the framework version, e.g., `SV_WC_Payment_Form_Handler_v5_6_2`
-* After the class definition, dispatch a JavaScript event, e.g., `$( document.body ).trigger( "sv_wc_payment_form_handler_v5_6_2_loaded" )`
+* Be namespaced with the framework version, e.g., `SV_WC_Payment_Form_Handler_v5_7_0`
+* After the class definition, dispatch a JavaScript event, e.g., `$( document.body ).trigger( "sv_wc_payment_form_handler_v5_7_0_loaded" )`
 
 See `SV_WC_Payment_Form_Handler_vX_Y_Z` for an example.
