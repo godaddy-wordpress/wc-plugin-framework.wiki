@@ -52,7 +52,7 @@ Plugins that extend one of the PHP Handler or JavaScript Handler classes may nee
     - `SV_WC_Apple_Pay_Handler` to extend `SV_WC_Apple_Pay_Handler_vX_Y_Z`
     - `SV_WC_Payment_Methods_Handler` to extend `SV_WC_Payment_Methods_Handler_vX_Y_Z`
 - Subclasses of `SV_WC_Payment_Gateway_Payment_Form` that overwrite `render_js()` should consider overwriting `get_js_handler_args()` instead or make sure that the sub-class version renders the new snippet (See [description of the enqueued JavaScript code](https://github.com/skyverge/wc-plugin-framework/wiki/JavaScript-Handling#php-handler-changes)).
-- Subclasses of `SV_WC_Payment_Gateway_Payment_Form `, `SV_WC_Payment_Gateway_Payment_Form ` that use a different class name for the JavaScript handler should overwrite `get_js_handler_class_name()` to return the appropriate name.
+- Subclasses of `SV_WC_Payment_Gateway_Payment_Form ` and `SV_WC_Payment_Gateway_My_Payment_Methods` that use a different class name for the JavaScript handler should overwrite `get_js_handler_class_name()` to return the appropriate name.
 - Subclasses of `SV_WC_Payment_Gateway_Apple_Pay_Frontend` that overwrite `get_js_handler_params()` should overwrite `get_js_handler_args()` instead (no deprecation needed)
 - Subclasses of `SV_WC_Payment_Gateway_Apple_Pay_Frontend` that overwrite `get_js_handler_name()` should overwrite `get_js_handler_class_name()` instead (no deprecation needed)
 - Subclasses of `SV_WC_Payment_Gateway` that overwrite `get_payment_form_instance()` should overwrite `init_payment_form_instance()` instead to avoid creating two instances of the Payment Form class.
