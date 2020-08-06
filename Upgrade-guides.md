@@ -11,7 +11,7 @@ Below are guides to each new version of the framework, detailing any extra steps
         - `last_four`
         - `exp_year` (four characters)
         - `exp_month` (two characters)
-        - `cart_type`
+        - `card_type`
     - eCheck tokens
         - `last_four`
 
