@@ -1,6 +1,6 @@
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
 
-### v5.10.0
+### [v5.10.0]()
 
 #### Apple Pay
 
@@ -8,7 +8,7 @@ Below are guides to each new version of the framework, detailing any extra steps
   - Admin (configuration and notices)
   - Frontend functionality as per [Apple Pay test instructions](https://github.com/skyverge/wc-plugin-framework/wiki/Apple-Pay)
 
-### v5.8.0
+### [v5.8.0]()
 
 #### Payment Tokens
 
