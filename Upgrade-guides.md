@@ -8,6 +8,9 @@ Below are guides to each new version of the framework, detailing any extra steps
   - Admin (configuration and notices)
   - Frontend functionality as per [Apple Pay test instructions](https://github.com/skyverge/wc-plugin-framework/wiki/Apple-Pay)
 
+### [v5.9.0]()
+_N/A_
+
 ### [v5.8.0]()
 
 #### Payment Tokens
