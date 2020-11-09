@@ -1,6 +1,6 @@
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
 
-### [v5.10.0]()
+### [v5.10.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.10.0)
 
 #### Apple Pay
 
@@ -8,10 +8,10 @@ Below are guides to each new version of the framework, detailing any extra steps
   - Admin (configuration and notices)
   - Frontend functionality as per [Apple Pay test instructions](https://github.com/skyverge/wc-plugin-framework/wiki/Apple-Pay)
 
-### [v5.9.0]()
+### [v5.9.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.9.0)
 _N/A_
 
-### [v5.8.0]()
+### [v5.8.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.8.0)
 
 #### Payment Tokens
 
@@ -55,7 +55,7 @@ Moving forward, the following core hooks could be used to customize some of the 
 - Add the Documentation URL to the plugin header (https://github.com/skyverge/wc-plugins/pull/3820)
 - Implement the extra_plugin_headers filter (https://github.com/skyverge/wc-plugins/pull/3821)
 
-### [v5.7.0]()
+### [v5.7.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.7.0)
 
 #### JS handling in registered scripts
 
