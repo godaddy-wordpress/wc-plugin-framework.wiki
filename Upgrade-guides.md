@@ -6,7 +6,7 @@ Below are guides to each new version of the framework, detailing any extra steps
 
 - Due to the refactor done when implementing Google Pay, Apple Pay needs to be thoroughly tested for any payment gateway plugin that supports it
   - Admin (configuration and notices)
-  - Frontend functionality
+  - Frontend functionality as per [Apple Pay test instructions](https://github.com/skyverge/wc-plugin-framework/wiki/Apple-Pay)
 
 ### v5.8.0
 
