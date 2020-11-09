@@ -1,5 +1,13 @@
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
 
+### v5.10.0
+
+#### Apple Pay
+
+- Due to the refactor done when implementing Google Pay, Apple Pay needs to be thoroughly tested for any payment gateway plugin that supports it
+  - Admin (configuration and notices)
+  - Frontend functionality
+
 ### v5.8.0
 
 #### Payment Tokens
