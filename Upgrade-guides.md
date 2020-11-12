@@ -2,6 +2,12 @@ Below are guides to each new version of the framework, detailing any extra steps
 
 ### [v5.10.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.10.0)
 
+#### Payment Gateways
+
+- Update implementations of `do_check_transaction()` to take an optional `$response` parameter with `null` as default (see [`SV_WC_Payment_Gateway_Direct:: do_check_transaction()`](https://github.com/skyverge/wc-plugin-framework/blob/e230d7c40286854e49c0cafeec3398cbf2427a64/woocommerce/payment-gateway/class-sv-wc-payment-gateway-direct.php#L650-L660))
+
+- Update implementations of `do_add_payment_method_transaction()` to take an optional `$response` parameter with `null` as default (see [`SV_WC_Payment_Gateway_Direct:: do_add_payment_method_transaction()`](https://github.com/skyverge/wc-plugin-framework/blob/e230d7c40286854e49c0cafeec3398cbf2427a64/woocommerce/payment-gateway/class-sv-wc-payment-gateway-direct.php#L919-L929))
+
 #### Apple Pay
 
 - Due to the refactor done when implementing Google Pay, Apple Pay needs to be thoroughly tested for any payment gateway plugin that supports it
