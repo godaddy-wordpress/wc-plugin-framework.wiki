@@ -1,5 +1,13 @@
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
 
+### [v5.10.1](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.10.1)
+
+#### Payment gateways
+- Ensure any implementations of `SV_WC_Payment_Gateway::do_invalid_transaction_response()` match the [method's signature](https://github.com/skyverge/wc-plugin-framework/blob/5.10.1/woocommerce/payment-gateway/class-sv-wc-payment-gateway-hosted.php#L776)
+
+#### Setup wizard
+- If implemented, ensure the plugin's setup wizard functions as intended. The `admin_head` action was removed from the wrapper page markup.
+
 ### [v5.10.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.10.0)
 
 #### Payment Gateways
