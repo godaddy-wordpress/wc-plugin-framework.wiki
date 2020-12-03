@@ -8,7 +8,7 @@ The following outlines the process for deploying new versions of this framework.
 1. Bump the `composer.json` and `package.json` version numbers
 1. Bump the `SV_WC_Framework_Plugin_Loader::FRAMEWORK_VERSION` constant. This is only used by implementing plugins, but it's good to keep it up to date
 1. Update `/woocommerce/changelog.txt` with the final date and version
-1. Run `grunt` to compile assets and generate an updated POT file
+1. Run `npm run build` to compile assets and generate an updated POT file
 1. Run the test suites and confirm they are passing
     - `codecept run unit`
     - `codecept run integration`
