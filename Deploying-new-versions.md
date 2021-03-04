@@ -21,6 +21,7 @@ The following outlines the process for deploying new versions of this framework.
     - Name the tag the plain version number (no `v` or other prefix)
     - Name the release with the `v` prefix
     - Paste in the changelog entries as the description
+1. Update the [Upgrade-guide](https://github.com/skyverge/wc-plugin-framework/wiki/Upgrade-guides)
 
 ## Common issues
 
