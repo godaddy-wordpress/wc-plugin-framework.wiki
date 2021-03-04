@@ -5,7 +5,8 @@ The following outlines the process for deploying new versions of this framework.
     - Do a search and ensure no instances of the previous namespace are present
     - Do a search for `x.y.z` and replace them for the new version number
 1. Bump the `SV_WC_Plugin::VERSION` constant to the new version
-1. Bump the `composer.json` and `package.json` version numbers
+1. Bump the `composer.json` version number. There is no need to run `composer update` to update the `composer.lock` file because the package version is not include in that file.
+1. Bump the `package.json` version number using `npm version --no-git-tag-version --allow-same-version {version}`. This will update the version number in the `package.json` and `package-lock.json` files without updating any of the dependencies.
 1. Bump the `SV_WC_Framework_Plugin_Loader::FRAMEWORK_VERSION` constant. This is only used by implementing plugins, but it's good to keep it up to date
 1. Update `/woocommerce/changelog.txt` with the final date and version
 1. Run `npm run build` to compile assets and generate an updated POT file
