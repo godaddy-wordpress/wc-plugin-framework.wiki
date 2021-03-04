@@ -21,3 +21,23 @@ The following outlines the process for deploying new versions of this framework.
     - Name the tag the plain version number (no `v` or other prefix)
     - Name the release with the `v` prefix
     - Paste in the changelog entries as the description
+
+## Common issues
+
+### Issues while running `npx run build`
+
+1. `Could not find an option named "sourcemap"`
+    - Install [Ruby](http://www.rubyinstaller.org)
+    - Run `gem install sass`
+1. `parcel: not found`
+    - Install [parcel](https://parceljs.org/getting_started.html)
+1. `.../wc-plugin-framework/woocommerce/payment-gateway/assets/js/frontend/sv-wc-payment-gateway-google-pay.js: Invalid Version: undefined`
+    - Open the `.js` file
+    - Add the following snippet to the top of the file
+        ```javascript
+        /**
+         * Version 5.10.5
+         */
+        ```
+    - Run the `npx run build` again
+    - Rollback the changes to the `.js` file
