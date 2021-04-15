@@ -15,6 +15,7 @@ The following outlines the process for deploying new versions of this framework.
     - `codecept run integration`
     - `codecept run acceptance`
 1. Commit with a message of `Version {version number}`
+    - Wait until all the checks have passed like the ones executed by Travis CI
 1. Confirm that the automated tests pass ✅
 1. Copy the bullet points of the version's changelog entry
 1. Create a [new release](https://github.com/skyverge/wc-plugin-framework/releases/new)
