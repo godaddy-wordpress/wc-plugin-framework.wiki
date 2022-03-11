@@ -1,3 +1,44 @@
+## Upgrading a plugin implementation of the framework
+
+When updating the SkyVerge Plugin Framework in a plugin that has already implemented it, make sure to take the following steps.
+
+### 1. Bump the composer dependency
+
+Update the plugin's `composer.json` to use the intended framework version, e.g.:
+
+```json
+  "require": {
+    "skyverge/wc-plugin-framework": "5.10.12"
+  },
+```
+
+### 2. Bump the framework version in the plugin loader
+
+Plugins use a loader to load the framework and the plugin. This is typically the main WordPress plugin file, see the [loader template](https://github.com/skyverge/wc-plugin-framework/blob/master/woocommerce-framework-plugin-loader-sample.php) for reference.
+
+Plugins utilizing this template typically bump the `FRAMEWORK_VERSION` constant to match the framework version indicated in the `composer.json` file.
+
+### 3. Search and replace framework namespaces
+
+To avoid namespace collisions when multiple plugins are loaded and active in a WordPress installation, the SkyVerge Plugin Framework utilizes namespaces to differentiate each version, so that plugins embedding different framework versions can coexist without causing collisions and PHP errors.
+
+When updating the framework from a version to another, search for instances of `SkyVerge\WooCommerce\PluginFramework\v<x>_<y>_<x>` where `x_y_z` is the semver version of the framework you're updating _from_ and replace those instances with the version you're updating _to_. 
+
+This normally applies to all files within `includes` or `src`, but may apply to other files outside these directories, such as the plugin main class, typically located at the root of the project if the plugin doesn't implement PHP autoloading. 
+
+Also, this may apply to scripts in the `assets/js` directory that declare JavaScript class names intended for use with some framework script handlers.
+
+Any test files located in `tests` may require updating those namespaces references too.
+
+### 4. Test!
+
+Before tagging a new version of a plugin that updated its framework, it should be thoroughly tested. Run any automated tests and user tests as necessary to ensure no issues arise from the upgrade.
+
+Be mindful of additional upgrade caveats, deprecated methods, or classes detailed in the sections below.
+
+
+## Upgrading to a specific version
+
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
 
 ### [v5.10.2](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.10.2)
