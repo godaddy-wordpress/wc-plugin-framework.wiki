@@ -8,7 +8,7 @@ Update the plugin's `composer.json` to use the intended framework version, e.g.:
 
 ```json
   "require": {
-    "skyverge/wc-plugin-framework": "5.10.12"
+    "skyverge/wc-plugin-framework": "5.11.8"
   },
 ```
 
