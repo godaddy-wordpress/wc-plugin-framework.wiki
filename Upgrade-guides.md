@@ -41,6 +41,10 @@ Be mindful of additional upgrade caveats, deprecated methods, or classes detaile
 
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
 
+### [v5.11.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.11.0)
+
+This release introduced support for HPOS (High Performance Order Storage) that moved the orders from the posts table to a custom table in WooCommerce. For a plugin to declare itself compatible with HPOS it needs to pass a new key to the `SV_WC_Plugin` constructor arguments `'supports_hpos' => true`, otherwise it is assumed `false`. 
+
 ### [v5.10.2](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.10.2)
 
 Payment gateways, plugins that use the Setup Wizard or batch/background jobs processing, can update to this version of the framework to address deprecation issues with jQuery related to the framework.
