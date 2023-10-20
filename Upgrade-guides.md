@@ -71,9 +71,6 @@ Payment gateways, plugins that use the Setup Wizard or batch/background jobs pro
   - Admin (configuration and notices)
   - Frontend functionality as per [Apple Pay test instructions](https://github.com/skyverge/wc-plugin-framework/wiki/Apple-Pay)
 
-### [v5.9.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.9.0)
-_N/A_
-
 ### [v5.8.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.8.0)
 
 #### Payment Tokens
@@ -135,22 +132,10 @@ Plugins that extend one of the PHP Handler or JavaScript Handler classes may nee
 - Subclasses of `SV_WC_Payment_Gateway_Apple_Pay_Frontend` that overwrite `get_js_handler_params()` should overwrite `get_js_handler_args()` instead (no deprecation needed)
 - Subclasses of `SV_WC_Payment_Gateway_Apple_Pay_Frontend` that overwrite `get_js_handler_name()` should overwrite `get_js_handler_class_name()` instead (no deprecation needed)
 - Subclasses of `SV_WC_Payment_Gateway` that overwrite `get_payment_form_instance()` should overwrite `init_payment_form_instance()` instead to avoid creating two instances of the Payment Form class.
-
-### [v5.6.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.6.0)
-_N/A_
-
-### [v5.5.4](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.5.4)
-_N/A_
-
-### [v5.5.3](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.5.3)
-_N/A_
  
 ### [v5.5.2](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.5.2)
 - For plugins extending `SV_WC_API_Base`
     - If overriding `::require_tls_1_2()`, move the method to the plugin's base class
-
-### [v5.5.1](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.5.1)
-_N/A_
 
 ### [v5.5.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.5.0)
 See the list of [deprecated methods](https://github.com/skyverge/wc-plugin-framework/wiki/Deprecated-methods) that will throw a notice if used.
