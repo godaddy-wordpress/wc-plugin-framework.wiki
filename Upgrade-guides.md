@@ -8,7 +8,7 @@ Update the plugin's `composer.json` to use the intended framework version, e.g.:
 
 ```json
   "require": {
-    "skyverge/wc-plugin-framework": "5.11.10"
+    "skyverge/wc-plugin-framework": "5.11.11"
   },
 ```
 
@@ -40,6 +40,22 @@ Be mindful of additional upgrade caveats, deprecated methods, or classes detaile
 ## Upgrading to a specific version
 
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
+
+### [v5.11.11](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.11.11)
+
+The `supports_hpos` key from v5.11.0 below has been replaced by a `supported_features` key which will hold an array like so (defaults):
+
+```
+[
+  'hpos'    => false
+  'blocks'  => [
+    'cart'     => false,
+    'checkout' => false,
+  ]
+]
+```
+
+This is to add more compatibility flags for other WC features, such as blocks.
 
 ### [v5.11.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.11.0)
 
