@@ -2,7 +2,22 @@ The framework provides backend support for the WooCommerce cart and checkout blo
 
 ## Declaring support
 
-When adding support for the cart/checkout blocks, a frameworked plugin should indicate support by adding the corresponding flags in the `SV_WC_Plugin` constructor arguments, which by default are false (these defaults could be changed to true in a future version of the FW or the way handling WC features support is updated with some harmonization with the gateways "supports" flags for example).
+When adding support for the cart/checkout blocks, a frameworked plugin should indicate support by adding the corresponding flags in the `SV_WC_Plugin` constructor arguments, which by default are false (these defaults could be changed to true in a future version of the FW or the way handling WC features support is updated with some harmonization with the gateways "supports" flags for example):
+
+```php
+// plugin supports hpos and checkout/cart blocks
+'supported_features' => [
+    'hpos'   => true,
+    'blocks' => [
+    'cart'     => true,
+    'checkout' => true,
+	],
+],
+```
+
+> **Note**
+>
+> Presently, if a plugin loads a FW version that is intended to offer blocks support, but these values are false, it may display a notice to admins in case the cart/checkout blocks are detected in the corresponding WC pages to invite the merchant to revert to shortcodes. This behavior could be overridden in `Blocks_Handler::add_admin_notices` (see below).
 
 ## Blocks Handler
 
@@ -10,7 +25,12 @@ The framework will automatically load a `Blocks_Handler` via a `init_blocks_hand
 
 The handler will evaluate whether the plugin is supposed to load compatibility classes with the blocks, based on the aforementioned flags and the instances returned by these methods (a plugin could be flagged as compatible without having to implement dedicated classes if compatibility is built-in or achievable by other means).
 
-The handler also includes some static methods to help detecting whether the plugin supports blocks or whether the cart/checkout blocks are actually in use by the install.
+The handler also includes some static methods to help detecting whether the plugin supports blocks or whether the cart/checkout blocks are actually in use by the install:
+
+- `is_checkout_block_in_use` - returns true if the checkout block is in use in the current install
+- `is_cart_block_in_use` - returns true if the cart block is in use in the current install
+- `page_contains_checkout_shortcode` - returns true if a given page contains the `woocommerce_checkout` shortcode 
+- `page_contains_cart_shortcode` - returns true if a given page contains the `woocommerce_cart` shortcode
 
 ## Integration Classes
 
@@ -22,7 +42,7 @@ If the block frontend scripts needs to handle data passed from the backend, this
 
 ## Gateways
 
-Frameworked gateway plugins provide a slightly different integration mechanism which is still based off the classes and handlers mentioned above. The `Gateway_Blocks_Handler` is typically not expected to be overridden in this case (although still a possibility), and instead gateway plugins should just override the `get_checkout_block_integration_instance` and `get_cart_block_integration_instance` methods (typically just the former) found in the `SV_WC_Payment_Gateway` class (as a reminder this is not the main gateway plugin class, but the individual gateway main class). Payment gateways typically work at checkout level so they will need to return here a class that extends the `Gateway_Checkout_Block_Integration` abstract.
+Frameworked gateway plugins provide a slightly different integration mechanism which is still based off the classes and handlers mentioned above. The `Gateway_Blocks_Handler` is typically not expected to be overridden in this case (although still a possibility), and instead gateway plugins should just override the `get_checkout_block_integration_instance` and `get_cart_block_integration_instance` methods (typically just the former) found in the `SV_WC_Payment_Gateway` class (as a reminder, this is not the main gateway plugin class, but the individual gateway main class). Payment gateways typically work at checkout level so they will need to return here a class that extends the `Gateway_Checkout_Block_Integration` abstract.
 
 ### Checkout Integration
 
