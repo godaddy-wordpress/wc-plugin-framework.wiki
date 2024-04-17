@@ -5,6 +5,8 @@
 * __Payment Gateways__
   * [[Introduction|Using the Payment Gateway Framework]]
   * [[Tokenization|Payment Gateways - Tokenization Overview]]
+* __WooCommerce Blocks__
+  * [[Blocks Support]]
 * __Updating__
   * [[Upgrade guides]]
   * [[Migrating to v5]]
