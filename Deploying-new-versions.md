@@ -11,7 +11,7 @@ The following outlines the process for deploying new versions of this framework.
 1. Update `/woocommerce/changelog.txt` with the final date and version
 1. Run `npm run build` to compile assets and generate an updated POT file
 1. Run the test suites and confirm they are passing
-    - `codecept run unit`
+    - `./vendor/bin/phpunit`
     - `codecept run integration`
     - `codecept run acceptance`
 1. Commit with a message of `Version {version number}`
