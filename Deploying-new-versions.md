@@ -2,6 +2,7 @@ The following outlines the process for deploying new versions of this framework.
 
 1. Bump all versioned namespaces to the new plugin version number, i.e. `v5_5_4`
     - Be sure to also bump those found in `/tests`
+    - Update the composer autoload namespaces in `composer.json`
     - Do a search and ensure no instances of the previous namespace are present
     - Do a search for `x.y.z` and replace them for the new version number
 1. Bump the `SV_WC_Plugin::VERSION` constant to the new version
