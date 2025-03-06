@@ -1,24 +1,32 @@
-The following outlines the process for deploying new versions of this framework. After merging the relevant PRs:
+The following outlines the process for deploying new versions of this framework.
 
-1. Bump all versioned namespaces to the new plugin version number, i.e. `v5_5_4`
-    - Be sure to also bump those found in `/tests`
+## Prepping the release branch
+
+This step should ideally be done before any PRs have been merged. Instead of merging changes into `master`, we create a release branch and merge changes into that.
+
+To create a release branch:
+
+1. Navigate to the [Prepare Release](https://github.com/godaddy-wordpress/wc-plugin-framework/actions/workflows/prep-release.yml) GitHub action.
+2. Click "Run workflow" on the right and enter the desired new version number and base branch. The branch you select is the base that will be used for the newly-created release PR.
+3. Wait for the action to run. The action will perform the following for you:
+    - Bump all versioned namespaces to the new plugin version number, i.e. `v5_5_4`
     - Update the composer autoload namespaces in `composer.json`
-    - Do a search and ensure no instances of the previous namespace are present
-    - Do a search for `x.y.z` and replace them for the new version number
-1. Bump the `SV_WC_Plugin::VERSION` constant to the new version
-1. Bump the `composer.json` version number. There is no need to run `composer update` to update the `composer.lock` file because the package version is not include in that file.
-1. Bump the `package.json` version number using `npm version --no-git-tag-version --allow-same-version {version}`. This will update the version number in the `package.json` and `package-lock.json` files without updating any of the dependencies.
-1. Bump the `SV_WC_Framework_Plugin_Loader::FRAMEWORK_VERSION` constant. This is only used by implementing plugins, but it's good to keep it up to date
-1. Update `/woocommerce/changelog.txt` with the final date and version
-1. Run `npm run build` to compile assets and generate an updated POT file
-1. Run the test suites and confirm they are passing
-    - `./vendor/bin/phpunit`
-    - `codecept run integration`
-    - `codecept run acceptance`
-1. Commit with a message of `Version {version number}`
-    - Wait until all the checks have passed like the ones executed by Travis CI
-1. Confirm that the automated tests pass ✅
-1. Copy the bullet points of the version's changelog entry
+    - Bump the `SV_WC_Plugin::VERSION` constant to the new version
+    - Bump the `composer.json` version number.
+    - Bump the `package.json` version number.
+    - Bump the `SV_WC_Framework_Plugin_Loader::FRAMEWORK_VERSION` constant.
+    - Add a new version heading in the `/woocommerce/changelog.txt` file.
+    - Run `npm build` to compile assets and generate an updated POT file
+4. Once the action is completed, a new draft PR should be created for the release.
+5. Tests may not run automatically against the new PR. To trigger them, either: close and then immediately open the PR, or push up an empty commit.
+    - Confirm that the automated tests pass ✅
+6. Test the release with one of our plugins to ensure no unexpected errors.
+
+## Creating the release
+
+Once all changes have been merged into the release branch, a new version can be finalized and deployed.
+
+1. Merge the release branch into `master`
 1. Create a [new release](https://github.com/skyverge/wc-plugin-framework/releases/new)
     - Name the tag the plain version number (no `v` or other prefix)
     - Name the release with the `v` prefix
@@ -30,8 +38,7 @@ The following outlines the process for deploying new versions of this framework.
 ### Issues while running `npx run build`
 
 1. `Could not find an option named "sourcemap"`
-    - Install [Ruby](http://www.rubyinstaller.org)
-    - Run `gem install sass`
+    - Install [Sass](https://sass-lang.com/install) - `npm install -g sass`
 1. `parcel: not found`
     - Install [parcel](https://parceljs.org/getting_started.html)
 1. `.../wc-plugin-framework/woocommerce/payment-gateway/assets/js/frontend/sv-wc-payment-gateway-google-pay.js: Invalid Version: undefined`
