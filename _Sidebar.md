@@ -9,6 +9,7 @@
   * [[Blocks Support]]
 * __Updating__
   * [[Upgrade guides]]
+  * [[Migrating to v6]]
   * [[Migrating to v5]]
   * [[Deprecated methods]]
   * [[Class aliases|Class aliases and template functions]]
