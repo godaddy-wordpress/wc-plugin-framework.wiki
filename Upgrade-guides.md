@@ -41,6 +41,10 @@ Be mindful of additional upgrade caveats, deprecated methods, or classes detaile
 
 Below are guides to each new version of the framework, detailing any extra steps needed or backwards incompatibilities to be aware of when upgrading a plugin. If no steps are listed, you can check the release's changelog entries for any changes you'll want to test after upgrading.
 
+### [v6.0.0](https://github.com/skyverge/wc-plugin-framework/releases/tag/6.0.0)
+
+This addresses PHP 8.2+ deprecation warnings caused by the framework setting dynamic properties on `WC_Order` objects. See [Migrating to v6](https://github.com/godaddy-wordpress/wc-plugin-framework/wiki/Migrating-to-v6) for the full upgrade guide.
+
 ### [v5.11.11](https://github.com/skyverge/wc-plugin-framework/releases/tag/5.11.11)
 
 The `supports_hpos` key from v5.11.0 below has been replaced by a `supported_features` key which will hold an array like so (defaults):
