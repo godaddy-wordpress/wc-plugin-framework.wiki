@@ -96,6 +96,12 @@ public function process_payment( $order ) {
 }
 ```
 
+### Searching For Legacy References
+
+When updating your code base it can help to search for each of the above listed common properties, prefixed by `->` . For example: `->payment`
+
+This will locate common usages like `$order->payment` and `get_order()->payment`.
+
 ### Compatibility Notes
 
 - This change is compatible with PHP 7.4 and above
