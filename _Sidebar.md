@@ -2,6 +2,7 @@
 * __General Usage__
   * [[Singleton pattern|Using the Singleton Pattern]]
   * [[API|Using the API Class]]
+  * [[Abilities API|Abilities API Integration]]
 * __Payment Gateways__
   * [[Introduction|Using the Payment Gateway Framework]]
   * [[Tokenization|Payment Gateways - Tokenization Overview]]
