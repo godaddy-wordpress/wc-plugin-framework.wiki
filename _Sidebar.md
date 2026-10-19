@@ -19,5 +19,5 @@
   * [[Credit Card Numbers|Test Credit Card Numbers]]
   * [[Apple Pay]]
 * __Workflow__
-  * [[Testing|Unit - Integration Testing]]
+  * [[Automated Testing|Unit - Integration Testing]]
   * [[Deploying new versions]]
